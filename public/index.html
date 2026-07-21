@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Smile Dental Clinic | Modern, Gentle Dental Care</title>
+<meta name="description" content="Bright Smile Dental Clinic offers modern, gentle dental care including checkups, cosmetic dentistry, orthodontics, and implants. Book your appointment online today.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">Bright Smile<span class="dot">.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html" class="nav-cta">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 id="hero-title">Gentle, Modern Dental Care for Your Whole Family</h1>
+      <p id="hero-subtitle">Comfortable, judgment-free dentistry with same-week appointments.</p>
+      <a href="appointment.html" class="btn" id="hero-cta">Book an Appointment</a>
+    </div>
+    <div class="hero-image">
+      <div class="placeholder-img">
+        <img src="images/hero-dentist.jpg" alt="Friendly dentist consulting with a smiling patient in a modern clinic" onerror="this.style.display='none'; this.parentElement.textContent='Friendly, modern dental care';">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2 id="intro-heading">Why Patients Choose Us</h2>
+  </div>
+  <div class="grid-3" id="features-grid"></div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="section-heading">
+    <h2>A Calm, Reassuring Experience</h2>
+    <p>From your first call to your last checkup, our team is here to make dental visits easy.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon-badge">📅</div>
+      <h3>Easy Online Booking</h3>
+      <p>Request an appointment in under a minute — no phone calls needed.</p>
+    </div>
+    <div class="card">
+      <div class="icon-badge">🦷</div>
+      <h3>Full-Service Care</h3>
+      <p>From routine cleanings to implants, everything under one roof.</p>
+    </div>
+    <div class="card">
+      <div class="icon-badge">💬</div>
+      <h3>Clear Communication</h3>
+      <p>We explain every step so you always know what to expect.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <h3 style="color:white;">Bright Smile Dental Clinic</h3>
+      <p id="footer-address">123 Main Street, Barddhaman, West Bengal</p>
+    </div>
+    <div>
+      <h3 style="color:white;">Quick Links</h3>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="appointment.html">Book Appointment</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <h3 style="color:white;">Contact</h3>
+      <p id="footer-phone">+91 98765 43210</p>
+      <p id="footer-email">info@brightsmiledental.com</p>
+    </div>
+  </div>
+  <p class="foot-bottom">&copy; 2026 Bright Smile Dental Clinic. All rights reserved.</p>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+loadContent().then(content => {
+  document.getElementById('hero-title').textContent = content.home.hero_title;
+  document.getElementById('hero-subtitle').textContent = content.home.hero_subtitle;
+  document.getElementById('hero-cta').textContent = content.home.hero_cta;
+  document.getElementById('intro-heading').textContent = content.home.intro_heading;
+
+  const grid = document.getElementById('features-grid');
+  grid.innerHTML = content.home.features.map(f => `
+    <div class="card">
+      <div class="icon-badge">✓</div>
+      <h3>${f.title}</h3>
+      <p>${f.text}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('footer-address').textContent = content.contact.address;
+  document.getElementById('footer-phone').textContent = content.contact.phone;
+  document.getElementById('footer-email').textContent = content.contact.email;
+});
+</script>
+</body>
+</html>

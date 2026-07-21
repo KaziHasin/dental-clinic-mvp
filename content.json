@@ -1,0 +1,43 @@
+{
+  "home": {
+    "hero_title": "Gentle, Modern Dental Care for Your Whole Family",
+    "hero_subtitle": "Comfortable, judgment-free dentistry with same-week appointments.",
+    "hero_cta": "Book an Appointment",
+    "intro_heading": "Why Patients Choose Us",
+    "features": [
+      { "title": "Experienced Dentists", "text": "Over 15 years serving families in the community." },
+      { "title": "Modern Technology", "text": "Digital X-rays and pain-minimizing techniques." },
+      { "title": "Flexible Scheduling", "text": "Evening and weekend slots available." }
+    ]
+  },
+  "about": {
+    "heading": "About Our Clinic",
+    "story": "Founded to bring calm, friendly dental care to the neighborhood, our clinic combines modern equipment with an unhurried, patient-first approach.",
+    "doctors": [
+      { "name": "Dr. Ayesha Rahman", "title": "Lead Dentist, BDS, MDS", "bio": "Specializes in restorative and cosmetic dentistry with a gentle chairside manner." },
+      { "name": "Dr. Rohan Sen", "title": "Orthodontist, BDS", "bio": "Focused on children's and adult orthodontics, including clear aligners." }
+    ]
+  },
+  "services": {
+    "heading": "Our Services",
+    "items": [
+      { "name": "General Checkups & Cleaning", "description": "Routine exams, cleanings, and preventive care for all ages." },
+      { "name": "Cosmetic Dentistry", "description": "Whitening, veneers, and smile makeovers." },
+      { "name": "Orthodontics", "description": "Braces and clear aligners for children and adults." },
+      { "name": "Root Canal Treatment", "description": "Pain-managed endodontic treatment with modern anesthesia." },
+      { "name": "Dental Implants", "description": "Permanent tooth replacement with natural-looking results." },
+      { "name": "Pediatric Dentistry", "description": "Friendly, patient care designed for young patients." }
+    ]
+  },
+  "contact": {
+    "heading": "Get in Touch",
+    "address": "123 Main Street, Barddhaman, West Bengal",
+    "phone": "+91 98765 43210",
+    "email": "info@brightsmiledental.com",
+    "hours": "Mon-Sat: 9am - 7pm, Sun: Closed"
+  },
+  "site": {
+    "clinic_name": "Bright Smile Dental Clinic",
+    "meta_description": "Bright Smile Dental Clinic offers modern, gentle dental care including checkups, cosmetic dentistry, orthodontics, and implants. Book your appointment online today."
+  }
+}

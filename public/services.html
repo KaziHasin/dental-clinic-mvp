@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | Bright Smile Dental Clinic</title>
+<meta name="description" content="Explore our full range of dental services: general checkups, cosmetic dentistry, orthodontics, root canal treatment, implants, and pediatric dentistry.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">Bright Smile<span class="dot">.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html" class="nav-cta">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 48px 24px;">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 id="services-heading">Our Services</h1>
+      <p>Comprehensive dental care for every stage of life.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="grid-3" id="services-grid"></div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>Ready to Get Started?</h2>
+    <p>Request an appointment online and our team will confirm your slot shortly.</p>
+    <a href="appointment.html" class="btn" style="margin-top:16px; display:inline-block;">Book an Appointment</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <h3 style="color:white;">Bright Smile Dental Clinic</h3>
+      <p>123 Main Street, Barddhaman, West Bengal</p>
+    </div>
+    <div>
+      <h3 style="color:white;">Quick Links</h3>
+      <p><a href="about.html">About</a></p>
+      <p><a href="appointment.html">Book Appointment</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+  </div>
+  <p class="foot-bottom">&copy; 2026 Bright Smile Dental Clinic. All rights reserved.</p>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+loadContent().then(content => {
+  document.getElementById('services-heading').textContent = content.services.heading;
+  const icons = ['🦷','✨','😁','🩺','🔧','🧒'];
+  const grid = document.getElementById('services-grid');
+  grid.innerHTML = content.services.items.map((s, i) => `
+    <div class="card">
+      <div class="icon-badge">${icons[i % icons.length]}</div>
+      <h3>${s.name}</h3>
+      <p>${s.description}</p>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

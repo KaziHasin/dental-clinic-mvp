@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Bright Smile Dental Clinic</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+<div id="login-view" class="login-box">
+  <h2 style="text-align:center;">Admin Login</h2>
+  <label for="password">Password</label>
+  <input type="password" id="password" placeholder="Enter admin password">
+  <button class="btn" style="width:100%; margin-top:20px;" onclick="login()">Log In</button>
+  <p id="login-error" style="color:var(--danger); margin-top:12px; text-align:center;"></p>
+</div>
+
+<div id="dashboard-view" style="display:none;">
+  <div class="admin-header">
+    <div>Bright Smile Admin Dashboard</div>
+    <div>
+      <button class="btn-outline" style="color:white; border-color:white; background:transparent; padding:8px 16px; border-radius:6px; cursor:pointer;" onclick="showTab('appointments')">Appointments</button>
+      <button class="btn-outline" style="color:white; border-color:white; background:transparent; padding:8px 16px; border-radius:6px; cursor:pointer;" onclick="showTab('content')">Edit Content</button>
+      <button style="background:var(--danger); color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="admin-wrap" id="tab-appointments">
+    <h2>Appointment Requests</h2>
+    <p style="color:var(--text-muted);">New requests appear here instantly with a timestamp. Confirm, decline, or mark as handled.</p>
+    <table class="apt-table">
+      <thead>
+        <tr>
+          <th>Received</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Service</th>
+          <th>Preferred Date/Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="apt-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="admin-wrap" id="tab-content" style="display:none;">
+    <h2>Edit Site Content</h2>
+    <p style="color:var(--text-muted);">Update page headings, service descriptions, and doctor bios without touching code.</p>
+    <div id="content-form"></div>
+    <button class="btn" style="margin-top:20px;" onclick="saveContent()">Save Changes</button>
+    <p id="save-msg" style="margin-top:12px; color:var(--success);"></p>
+  </div>
+</div>
+
+<script>
+let TOKEN = sessionStorage.getItem('admin_token') || '';
+let currentContent = null;
+
+if (TOKEN) showDashboard();
+
+async function login() {
+  const password = document.getElementById('password').value;
+  const res = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password })
+  });
+  const result = await res.json();
+  if (result.success) {
+    TOKEN = result.token;
+    sessionStorage.setItem('admin_token', TOKEN);
+    showDashboard();
+  } else {
+    document.getElementById('login-error').textContent = 'Incorrect password.';
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem('admin_token');
+  location.reload();
+}
+
+function showDashboard() {
+  document.getElementById('login-view').style.display = 'none';
+  document.getElementById('dashboard-view').style.display = 'block';
+  loadAppointments();
+  loadContentForm();
+  setInterval(loadAppointments, 8000); // poll for new requests
+}
+
+function showTab(tab) {
+  document.getElementById('tab-appointments').style.display = tab === 'appointments' ? 'block' : 'none';
+  document.getElementById('tab-content').style.display = tab === 'content' ? 'block' : 'none';
+}
+
+async function loadAppointments() {
+  const res = await fetch('/api/admin/appointments', { headers: { 'x-admin-token': TOKEN } });
+  if (res.status === 401) return logout();
+  const rows = await res.json();
+  const tbody = document.getElementById('apt-rows');
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${new Date(r.created_at + 'Z').toLocaleString()}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.phone)}</td>
+      <td>${escapeHtml(r.service)}</td>
+      <td>${escapeHtml(r.preferred_date)} ${escapeHtml(r.preferred_time || '')}</td>
+      <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+      <td class="action-btns">
+        <button class="btn-confirm" onclick="updateStatus(${r.id}, 'confirmed')">Confirm</button>
+        <button class="btn-decline" onclick="updateStatus(${r.id}, 'declined')">Decline</button>
+        <button class="btn-handled" onclick="updateStatus(${r.id}, 'handled')">Handled</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center; padding:30px;">No appointment requests yet.</td></tr>';
+}
+
+async function updateStatus(id, status) {
+  await fetch(`/api/admin/appointments/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN },
+    body: JSON.stringify({ status })
+  });
+  loadAppointments();
+}
+
+async function loadContentForm() {
+  const res = await fetch('/api/content');
+  currentContent = await res.json();
+  const el = document.getElementById('content-form');
+  el.innerHTML = `
+    <h3>Home Page</h3>
+    <label>Hero Title</label><input data-path="home.hero_title" value="${esc(currentContent.home.hero_title)}">
+    <label>Hero Subtitle</label><input data-path="home.hero_subtitle" value="${esc(currentContent.home.hero_subtitle)}">
+
+    <h3>About Page</h3>
+    <label>Heading</label><input data-path="about.heading" value="${esc(currentContent.about.heading)}">
+    <label>Clinic Story</label><textarea data-path="about.story" rows="3">${esc(currentContent.about.story)}</textarea>
+
+    <h3>Services</h3>
+    ${currentContent.services.items.map((s, i) => `
+      <label>Service ${i+1} Name</label><input data-path="services.items.${i}.name" value="${esc(s.name)}">
+      <label>Service ${i+1} Description</label><textarea data-path="services.items.${i}.description" rows="2">${esc(s.description)}</textarea>
+    `).join('')}
+
+    <h3>Doctors</h3>
+    ${currentContent.about.doctors.map((d, i) => `
+      <label>Doctor ${i+1} Name</label><input data-path="about.doctors.${i}.name" value="${esc(d.name)}">
+      <label>Doctor ${i+1} Bio</label><textarea data-path="about.doctors.${i}.bio" rows="2">${esc(d.bio)}</textarea>
+    `).join('')}
+
+    <h3>Contact Info</h3>
+    <label>Address</label><input data-path="contact.address" value="${esc(currentContent.contact.address)}">
+    <label>Phone</label><input data-path="contact.phone" value="${esc(currentContent.contact.phone)}">
+    <label>Email</label><input data-path="contact.email" value="${esc(currentContent.contact.email)}">
+  `;
+}
+
+function setByPath(obj, path, value) {
+  const keys = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const k = isNaN(keys[i]) ? keys[i] : Number(keys[i]);
+    cur = cur[k];
+  }
+  const lastKey = isNaN(keys[keys.length-1]) ? keys[keys.length-1] : Number(keys[keys.length-1]);
+  cur[lastKey] = value;
+}
+
+async function saveContent() {
+  document.querySelectorAll('#content-form [data-path]').forEach(field => {
+    setByPath(currentContent, field.dataset.path, field.value);
+  });
+  const res = await fetch('/api/content', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN },
+    body: JSON.stringify(currentContent)
+  });
+  const msg = document.getElementById('save-msg');
+  msg.textContent = res.ok ? 'Saved successfully!' : 'Failed to save.';
+  setTimeout(() => msg.textContent = '', 3000);
+}
+
+function esc(str) { return (str || '').replace(/"/g, '&quot;'); }
+function escapeHtml(str) {
+  return (str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+</script>
+</body>
+</html>

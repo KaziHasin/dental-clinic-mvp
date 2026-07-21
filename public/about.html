@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Bright Smile Dental Clinic</title>
+<meta name="description" content="Learn about Bright Smile Dental Clinic's mission, values, and experienced team of dentists dedicated to gentle, modern care.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">Bright Smile<span class="dot">.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html" class="nav-cta">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 48px 24px;">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 id="about-heading">About Our Clinic</h1>
+      <p id="about-story">Founded to bring calm, friendly dental care to the neighborhood.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="section-heading">
+    <h2>Meet Our Doctors</h2>
+    <p>Experienced, approachable, and committed to your comfort.</p>
+  </div>
+  <div class="grid-2" id="doctors-grid"></div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <h3 style="color:white;">Bright Smile Dental Clinic</h3>
+      <p>123 Main Street, Barddhaman, West Bengal</p>
+    </div>
+    <div>
+      <h3 style="color:white;">Quick Links</h3>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="appointment.html">Book Appointment</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+  </div>
+  <p class="foot-bottom">&copy; 2026 Bright Smile Dental Clinic. All rights reserved.</p>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+loadContent().then(content => {
+  document.getElementById('about-heading').textContent = content.about.heading;
+  document.getElementById('about-story').textContent = content.about.story;
+  const grid = document.getElementById('doctors-grid');
+  grid.innerHTML = content.about.doctors.map(d => `
+    <div class="card doctor-card">
+      <div class="doctor-photo">${d.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+      <div>
+        <h3 style="margin-bottom:4px;">${d.name}</h3>
+        <p style="color:var(--primary); font-weight:600; margin:0 0 8px;">${d.title}</p>
+        <p>${d.bio}</p>
+      </div>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

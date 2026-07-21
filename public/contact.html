@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Bright Smile Dental Clinic</title>
+<meta name="description" content="Get in touch with Bright Smile Dental Clinic. Find our address, phone number, email, and opening hours.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">Bright Smile<span class="dot">.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="appointment.html" class="nav-cta">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="section-heading">
+    <h1 id="contact-heading">Get in Touch</h1>
+    <p>We'd love to hear from you. Reach out with any questions.</p>
+  </div>
+
+  <div class="grid-2" style="align-items:start;">
+    <div class="card">
+      <div class="contact-info-item">
+        <div class="ic">📍</div>
+        <div><strong>Address</strong><p id="contact-address">123 Main Street, Barddhaman, West Bengal</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ic">📞</div>
+        <div><strong>Phone</strong><p id="contact-phone">+91 98765 43210</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ic">✉️</div>
+        <div><strong>Email</strong><p id="contact-email">info@brightsmiledental.com</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ic">🕒</div>
+        <div><strong>Hours</strong><p id="contact-hours">Mon-Sat: 9am - 7pm, Sun: Closed</p></div>
+      </div>
+    </div>
+    <div class="card" style="display:flex; align-items:center; justify-content:center; min-height:280px; background:var(--bg-soft); color:var(--text-muted);">
+      Map placeholder — embed Google Maps iframe here
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <h3 style="color:white;">Bright Smile Dental Clinic</h3>
+      <p>123 Main Street, Barddhaman, West Bengal</p>
+    </div>
+    <div>
+      <h3 style="color:white;">Quick Links</h3>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="appointment.html">Book Appointment</a></p>
+    </div>
+  </div>
+  <p class="foot-bottom">&copy; 2026 Bright Smile Dental Clinic. All rights reserved.</p>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+loadContent().then(content => {
+  document.getElementById('contact-heading').textContent = content.contact.heading;
+  document.getElementById('contact-address').textContent = content.contact.address;
+  document.getElementById('contact-phone').textContent = content.contact.phone;
+  document.getElementById('contact-email').textContent = content.contact.email;
+  document.getElementById('contact-hours').textContent = content.contact.hours;
+});
+</script>
+</body>
+</html>
